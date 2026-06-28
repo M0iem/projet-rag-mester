@@ -1,0 +1,41 @@
+# Environnement virtuel
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Base de données vectorielle
+docs/chroma_db/
+*.db
+
+# Résultats de tests
+test_results.json
+test_rapide.json
+evaluation_complete.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs
+*.log
+venv/
+venv/
+venv/
+__pycache__/
+*.pyc
