@@ -1,0 +1,33 @@
+
+======================================================================
+🎯 PRÉSENTATION SOUTENANCE - MERIEM YAFIR
+======================================================================
+
+📌 PROJET: Système RAG Agentic pour le Tourisme au Maroc
+
+🔧 TECHNOLOGIES:
+  • LangGraph pour l'orchestration
+  • Groq (llama-3.1-8b-instant) comme LLM
+  • Chroma pour la recherche vectorielle
+  • HuggingFace pour les embeddings
+
+✅ CE QUE J'AI RÉALISÉ:
+  1. Base documentaire sur le tourisme marocain
+  2. Agent LangGraph avec 4 nodes
+  3. Recherche vectorielle avec Chroma
+  4. Génération de réponses avec Groq
+  5. Auto-évaluation des réponses
+  6. 20 questions testées (10 simples + 10 complexes)
+
+📊 RÉSULTATS:
+  • Temps réponse simples: 2-5s
+  • Temps réponse complexes: 10-30s
+  • Qualité: Très bonne
+  • Pertinence: Élevée
+
+💡 DÉMONSTRATION:
+  Le système permet de poser des questions en direct
+  et d'obtenir des réponses contextualisées.
+
+🙏 MERCI
+======================================================================

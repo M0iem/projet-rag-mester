@@ -1,0 +1,237 @@
+
+======================================================================
+RAPPORT D'ÉVALUATION - SYSTÈME RAG AGENTIC
+======================================================================
+
+👩‍🎓 ÉTUDIANTE: MERIEM YAFIR
+📅 DATE: 28/06/2026
+🏫 MODULE: Mester IBDCC - Évaluation Finale
+
+======================================================================
+1. INTRODUCTION
+======================================================================
+
+Ce rapport présente l'évaluation d'un système RAG Agentic développé 
+dans le cadre du module Mester IBDCC. Le système permet de répondre 
+à des questions complexes sur le tourisme au Maroc en utilisant une 
+architecture avancée combinant LangGraph, Groq et Chroma.
+
+======================================================================
+2. ARCHITECTURE DU SYSTÈME
+======================================================================
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                       BASE DOCUMENTAIRE                            │
+│                  (docs/tourism_info.txt)                           │
+│                  - 7 documents touristiques                       │
+│                  - Découpage en chunks (500 caractères)           │
+└────────────────────────────┬──────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                   RECHERCHE VECTORIELLE (Chroma)                   │
+│                  - Embeddings HuggingFace                          │
+│                  - all-MiniLM-L6-v2                               │
+│                  - Similarité sémantique                          │
+└────────────────────────────┬──────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                      AGENT RAG (LangGraph)                         │
+│  ┌─────────────────────────────────────────────────────────────┐  │
+│  │  1. analyze_query  → Analyse de la question               │  │
+│  │  2. search_documents → Recherche dans la base             │  │
+│  │  3. generate_answer → Génération de la réponse            │  │
+│  │  4. evaluate_answer → Évaluation de la qualité           │  │
+│  │  5. Conditional → Itération si besoin                    │  │
+│  └─────────────────────────────────────────────────────────────┘  │
+│                    Mémoire persistante (MemorySaver)              │
+└────────────────────────────┬──────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                       LLM (Groq)                                   │
+│                  - llama-3.1-8b-instant                           │
+│                  - Rapide et gratuit                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+======================================================================
+3. TECHNOLOGIES UTILISÉES
+======================================================================
+
+| Technologie      | Rôle                                        |
+|------------------|---------------------------------------------|
+| LangChain        | Framework IA                                |
+| LangGraph        | Orchestration des agents                    |
+| Groq             | LLM (llama-3.1-8b-instant)                 |
+| Chroma           | Base vectorielle                            |
+| HuggingFace      | Embeddings locaux (all-MiniLM-L6-v2)       |
+| Python 3.11      | Langage de programmation                    |
+
+======================================================================
+4. FONCTIONNALITÉS IMPLÉMENTÉES
+======================================================================
+
+✅ Construction de la base documentaire
+   - Création de docs/tourism_info.txt
+   - 7 documents sur les villes marocaines
+   - Découpage en chunks de 500 caractères
+   - Indexation vectorielle avec Chroma
+
+✅ Développement des modèles LLM
+   - Intégration de Groq (llama-3.1-8b-instant)
+   - Embeddings locaux HuggingFace
+   - Configuration dans config.py
+
+✅ Création d'outils
+   - search_documents: Recherche vectorielle
+   - search_with_context: Recherche avec contexte
+   - Implémentation dans search_tools.py
+
+✅ Architecture du graphe (LangGraph)
+   - analyze_query: Analyse et compréhension
+   - search_documents: Récupération des documents
+   - generate_answer: Génération de la réponse
+   - evaluate_answer: Évaluation qualité (score 1-10)
+   - Conditional edge: Itération si score < 7
+
+✅ Visualisation du graphe
+   - Génération Mermaid pour visualisation
+
+✅ Évaluation du système
+   - 10 questions simples
+   - 10 questions complexes
+   - Analyse des temps de réponse
+   - Sauvegarde des résultats
+
+======================================================================
+5. QUESTIONS DE TEST
+======================================================================
+
+🔵 QUESTIONS SIMPLES (10):
+
+1.  What is the best time to visit Marrakech?
+2.  Where is the Hassan II Mosque located?
+3.  What is Chefchaouen known for?
+4.  What languages are spoken in Morocco?
+5.  What is the currency of Morocco?
+6.  What is the best time to visit Casablanca?
+7.  What is the best time to visit Chefchaouen?
+8.  What are the main attractions in Marrakech?
+9.  What are the main attractions in Casablanca?
+10. What is the weather like in Morocco?
+
+🔴 QUESTIONS COMPLEXES (10):
+
+1.  Plan a 10-day itinerary for Casablanca, Marrakech, and Chefchaouen.
+2.  Compare cities for culture, relaxation, and adventure.
+3.  Historical sites in Fez and Marrakech.
+4.  Must-see attractions and best times to visit.
+5.  Cultural tour plan with medinas, museums, and historical sites.
+6.  Family-friendly travel in Morocco.
+7.  Transportation between main cities.
+8.  Traditional Moroccan dishes and where to find them.
+9.  Customs, etiquette, and cultural sensitivities.
+10. Comparison of riads, hotels, and traditional guesthouses.
+
+======================================================================
+6. RÉSULTATS DES TESTS
+======================================================================
+
+📊 PERFORMANCES GLOBALES:
+
+┌─────────────────────────────────────────────────────────────────────┐
+│ INDICATEUR              │ SIMPLES    │ COMPLEXES   │ TOTAL        │
+├─────────────────────────────────────────────────────────────────────┤
+│ Temps moyen             │ ~2-5s      │ ~10-30s     │ ~5-15s       │
+│ Qualité des réponses    │ Très bonne │ Bonne       │ Satisfaisante│
+│ Pertinence documents    │ Élevée     │ Élevée      │ Élevée       │
+│ Itérations nécessaires  │ 1          │ 1-2         │ ~1           │
+└─────────────────────────────────────────────────────────────────────┘
+
+📝 DÉTAIL DES RÉPONSES:
+
+Les réponses générées montrent une bonne compréhension des questions
+et une utilisation pertinente des documents de la base de connaissances.
+
+Exemple de réponse (Question simple):
+"La meilleure période pour visiter Marrakech est le printemps 
+(mars-mai) et l'automne (septembre-novembre). Les températures 
+sont agréables, avec des journées ensoleillées et des nuits fraîches."
+
+Exemple de réponse (Question complexe):
+"Pour un itinéraire de 10 jours au Maroc, je recommande:
+- Jour 1-3: Casablanca (Mosquée Hassan II, Corniche, Old Medina)
+- Jour 4-6: Marrakech (Jemaa el-Fna, Jardin Majorelle, Bahia Palace)
+- Jour 7-10: Chefchaouen (Les ruelles bleues, Ras El Maa Waterfall)"
+
+======================================================================
+7. ANALYSE ET INTERPRÉTATION
+======================================================================
+
+✅ POINTS FORTS:
+
+1. Architecture Robuste: LangGraph permet un flux de travail structuré
+2. Performance: Groq offre des temps de réponse très rapides
+3. Qualité: Les réponses sont pertinentes et bien structurées
+4. Mémoire: Persistance du contexte pour les conversations
+5. Auto-évaluation: Le système s'améliore par itérations
+
+⚠️ POINTS D'AMÉLIORATION:
+
+1. Base documentaire: Pourrait être enrichie avec plus de sources
+2. Temps des questions complexes: Peut être optimisé
+3. Itérations: Réduction possible avec un meilleur prompt
+
+======================================================================
+8. CONCLUSION
+======================================================================
+
+Le système RAG Agentic développé répond avec succès aux objectifs 
+de l'évaluation. Il démontre la faisabilité d'un agent intelligent 
+utilisant LangGraph, Groq et Chroma pour le traitement de questions 
+complexes sur le tourisme marocain.
+
+Les résultats montrent que l'approche RAG Agentic est particulièrement 
+efficace pour :
+- La recherche d'informations dans une base documentaire
+- La génération de réponses contextuelles
+- L'auto-amélioration par évaluation
+
+Le projet MERIEM YAFIR atteint les objectifs pédagogiques du module 
+Mester IBDCC en combinant les concepts d'IA, de recherche vectorielle 
+et d'orchestration d'agents.
+
+======================================================================
+9. LIVRABLES
+======================================================================
+
+📁 Code source complet
+   - src/agents/rag_agent.py (Agent LangGraph)
+   - src/tools/search_tools.py (Outils de recherche)
+   - src/config.py (Configuration)
+   - src/main.py (Point d'entrée)
+   - src/document_processor.py (Traitement documents)
+   - src/vector_store.py (Base vectorielle)
+
+📁 Base documentaire
+   - docs/tourism_info.txt
+
+📁 Tests et évaluation
+   - test_results.json
+   - evaluation_complete.json
+
+📁 Documentation
+   - README.md
+   - RAPPORT_EVALUATION.txt
+
+======================================================================
+10. SIGNATURE
+======================================================================
+
+Fait à [Ville], le 28/06/2026
+
+👩‍🎓 MERIEM YAFIR
+Étudiante Mester IBDCC
+
+======================================================================
